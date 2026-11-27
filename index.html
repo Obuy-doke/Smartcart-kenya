@@ -246,7 +246,54 @@ db.collection("Products").onSnapshot(snapshot => {
      Shop Jumia Products
   </a>
 </section>
-  
+    
+<section style="padding:20px 15px;text-align:center;background:#ffffff;">
+  <h2 style="color:#087b45;">Find What You Need</h2>
+  <input
+    type="search"
+    id="smartcartSearch"
+    placeholder="Search products..."
+    onkeyup="searchSmartCart()"
+    style="width:90%;max-width:500px;padding:14px;border:2px solid #087b45;border-radius:8px;font-size:16px;">
+  <p id="searchMessage" style="color:#087b45;"></p>
+</section>
+
+<script>
+function searchSmartCart() {
+  const input = document.getElementById("smartcartSearch");
+  const message = document.getElementById("searchMessage");
+  const term = input.value.toLowerCase().trim();
+
+  const categories = {
+    "electronics": "https://jmia.io/WElPxT8",
+    "accessories": "https://jmia.io/WElPxT8",
+    "android phones": "https://jmia.io/2fYmypD",
+    "phones": "https://jmia.io/2fYmypD",
+    "fashion": "https://jmia.io/9UjeuVf",
+    "bags": "https://jmia.io/ADUGizd",
+    "beauty": "https://jmia.io/3ZoPLqQ",
+    "home": "https://jmia.io/sdTf1Sx",
+    "kitchen": "https://jmia.io/sdTf1Sx",
+    "baby": "https://jmia.io/QykrxRN",
+    "supermarket": "https://jmia.io/PsaUlBF",
+    "groceries": "https://jmia.io/PsaUlBF"
+  };
+
+  if (!term) {
+    message.textContent = "";
+    return;
+  }
+
+  const match = Object.keys(categories).find(key => key.includes(term));
+
+  if (match) {
+    message.innerHTML = '<a href="' + categories[match] + '" target="_blank" rel="noopener noreferrer" style="color:#087b45;font-weight:bold;">Shop ' + match + ' on Jumia →</a>';
+  } else {
+    message.textContent = "No matching category found. Browse our categories below.";
+  }
+}
+</script>
+
 <section id="jumia-categories" style="padding:25px 15px;background:#f3f8f5;text-align:center;">
   <h2 style="color:#087b45;">Shop by Category</h2>
   <p>Discover great products through SmartCart Kenya and Jumia.</p>
